@@ -1,0 +1,11 @@
+{
+ "stage": "stage8",
+ "savedAt": "2026-12-21T21:24:08",
+ "note": "",
+ "state": "fail",
+ "files": [
+  "CMakeLists.txt",
+  "src__trainer.cpp",
+  "include__trainer.h"
+ ]
+}

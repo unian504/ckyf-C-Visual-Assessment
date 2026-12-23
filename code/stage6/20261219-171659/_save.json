@@ -1,0 +1,9 @@
+{
+ "stage": "stage6",
+ "savedAt": "2026-12-19T17:16:59",
+ "note": "",
+ "state": "fail",
+ "files": [
+  "CMakeLists.txt"
+ ]
+}
