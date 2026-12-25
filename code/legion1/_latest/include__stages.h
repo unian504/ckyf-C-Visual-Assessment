@@ -7,6 +7,12 @@
 namespace abyss {
 
 // 在这里声明构造三关的函数
+extern vector<shared_ptr<Unit>> play;
+void init();
+void stage1();
+void stage2();
+void stage3();
+
 
 }  // namespace abyss
 
