@@ -1,14 +1,9 @@
-// 三关的敌人配置
-//
-// 每一关的敌人名单与数值见左侧任务简报的「关卡设计表」。
-// 你要自己设计一种数据结构，把三关的配置表达出来。
-#include "include/robot.h"
-#include "include/enemy.h"
-#include "include/stages.h"
+#include "../include/robot.h"
+#include "../include/enemy.h"
+#include "../include/stages.h"
+
 
 namespace abyss {
-
-// 在这里定义三关的配置
 vector<shared_ptr<Unit>> play;
 void init()
 {
@@ -20,6 +15,7 @@ void init()
     play.push_back(shield);
     play.push_back(cleric);
 }
+// 在这里定义三关的配置
 void stage1()
 {
     init();
@@ -53,5 +49,6 @@ void stage3()
     play.push_back(boss);
     for (int i = 0; i < play.size(); i++) play[i]->Announce();
 }
+
 
 }  // namespace abyss

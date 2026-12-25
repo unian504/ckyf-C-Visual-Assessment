@@ -13,6 +13,6 @@ int hero::TakeDamage(int damage)
     hp_-=real;
     return real;
 }
-void healer::giveheal(Unit* u){u->Heal(15);}
+void healer::giveheal(shared_ptr<Unit> u){u->Heal(15);}
 
 }  // namespace abyss

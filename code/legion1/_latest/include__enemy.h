@@ -13,7 +13,7 @@ class enemy : public Unit
 {
     public:
     double kang;
-    enemy(string name,string type,int hp,int atk) : Unit(name,type,hp,atk) ,kang(1){}
+    enemy(string id,string name,int hp,int atk) : Unit(id,name,hp,atk) ,kang(1){}
     bool IsHero()  const override;
     int Power()const override;
     void OnTurn(BattleContext& ctx) override;
@@ -29,7 +29,7 @@ class fashi: public enemy
 class guard: public enemy
 {
     public:
-    guard(string name):enemy(name,"骨甲卫士",75,18){kang=0.7;}
+    guard(string id):enemy(id,"骨甲卫士",75,18){kang=0.7;}
 };
 class dragon: public enemy
 {
@@ -51,7 +51,6 @@ class dragonsoul:public enemy
     public:
     dragonsoul():enemy("soul","龙灵",90,28){kang=0.7;}
 };
-
 
 }  // namespace abyss
 

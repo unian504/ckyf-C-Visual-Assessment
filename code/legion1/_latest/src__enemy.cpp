@@ -1,6 +1,5 @@
 #include "enemy.h"
 using namespace std;
-
 namespace abyss {
 
 // 在这里实现所有敌人类型

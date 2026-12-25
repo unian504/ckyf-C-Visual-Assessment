@@ -13,7 +13,6 @@ void stage1();
 void stage2();
 void stage3();
 
-
 }  // namespace abyss
 
 #endif  // STAGES_H_

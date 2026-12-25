@@ -33,8 +33,9 @@ class healer:public hero
 {
     public:
     healer():hero("cleric","艾琳",130,4){}
-    void giveheal(Unit*u);
+    void giveheal(shared_ptr<Unit> unit);
 };
+
 
 }  // namespace abyss
 
