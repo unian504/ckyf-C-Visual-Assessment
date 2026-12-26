@@ -1,0 +1,18 @@
+{
+ "stage": "legion1",
+ "savedAt": "2026-12-26T22:50:10",
+ "note": "",
+ "state": "fail",
+ "files": [
+  "CMakeLists.txt",
+  "include__robot.h",
+  "src__robot.cpp",
+  "include__enemy.h",
+  "src__enemy.cpp",
+  "include__army_manager.h",
+  "src__army_manager.cpp",
+  "src__battle.cpp",
+  "include__stages.h",
+  "src__stages.cpp"
+ ]
+}

@@ -3,6 +3,14 @@
 namespace abyss {
 
 // 在这里实现管理类
+shared_ptr<Unit> attackenemystage1(vector<shared_ptr<Unit>> &units)
+{
+    vector <shared_ptr<Unit>>temp;
+    copy_if(units.begin(),units.end(),back_inserter(temp),[](shared_ptr<Unit> u){return !u->IsHero()&&u->Alive();});
+    if(temp.size()==0) return nullptr;
+    auto it=temp[0];
+    return it;
+}
 shared_ptr<Unit> attackhero(vector<shared_ptr<Unit>> &units)
 {
     vector <shared_ptr<Unit>>temp;

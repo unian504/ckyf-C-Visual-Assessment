@@ -1,4 +1,3 @@
-// 所有敌方单位的类声明
 #ifndef ENEMY_H_
 #define ENEMY_H_
 
@@ -24,7 +23,7 @@ class fashi: public enemy
     public:
     fashi():enemy("mage","深渊法师",130,15){}
     void OnTurn(BattleContext& ctx) override;
-    void giveheal(Unit*u);
+    void giveheal(shared_ptr<Unit>);
 };
 class guard: public enemy
 {
@@ -51,6 +50,7 @@ class dragonsoul:public enemy
     public:
     dragonsoul():enemy("soul","龙灵",90,28){kang=0.7;}
 };
+
 
 }  // namespace abyss
 

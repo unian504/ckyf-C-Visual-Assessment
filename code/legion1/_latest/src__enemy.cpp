@@ -1,5 +1,8 @@
-#include "enemy.h"
+#include "../include/enemy.h"
+
+
 using namespace std;
+
 namespace abyss {
 
 // 在这里实现所有敌人类型
@@ -10,14 +13,14 @@ Unit* getmax(BattleContext &x)
     auto it=max_element(temp.begin(),temp.end(),[](Unit*a,Unit*b){return a->Hp()<b->Hp();});
     return *it;
 }
-int kangxing(int damage,double x){return int(damage*x+0.5);}
+int kangxing(int damage,double x){return int(damage*x);}
 bool enemy::IsHero()const{return false;}
 int enemy::Power() const { return atk_; }
 void enemy::OnTurn(BattleContext& ctx){return;}
-void fashi::giveheal(Unit* u){u->Heal(14);}
+void fashi::giveheal(shared_ptr<Unit> u){u->Heal(14);}
 void fashi::OnTurn(BattleContext& ctx)
 {
-    shared_ptr<Unit> u=make_shared<enemy>("zhaohuo","召唤骷髅",35,11);
+    shared_ptr<Unit> u=make_shared<enemy>("skel1","召唤骷髅",35,11);
     ctx.SpawnEnemyUnit(u);
 }
 int enemy::TakeDamage(int damage)
@@ -63,5 +66,4 @@ int dragon::TakeDamage(int damage)
     ctx.SpawnEnemyUnit(u);
     hp_=360;
  }
-
 }  // namespace abyss
