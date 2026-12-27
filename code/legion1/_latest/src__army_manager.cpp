@@ -1,5 +1,8 @@
-#include "army_manager.h"
+#include "../include/army_manager.h"
 #include "../include/enemy.h"
+
+
+
 namespace abyss {
 
 // 在这里实现管理类
@@ -8,6 +11,19 @@ shared_ptr<Unit> attackenemystage1(vector<shared_ptr<Unit>> &units)
     vector <shared_ptr<Unit>>temp;
     copy_if(units.begin(),units.end(),back_inserter(temp),[](shared_ptr<Unit> u){return !u->IsHero()&&u->Alive();});
     if(temp.size()==0) return nullptr;
+    auto it=temp[0];
+    return it;
+}
+shared_ptr<Unit> attackherostage3(vector<shared_ptr<Unit>> &units)
+{
+    vector <shared_ptr<Unit>>temp;
+    copy_if(units.begin(),units.end(),back_inserter(temp),[](shared_ptr<Unit> u){return u->Alive()&&u->IsHero();});
+    if(temp.size()==0) return nullptr;
+    for(int i=0;i<temp.size();i++)
+    {
+        shielder*temp1=dynamic_cast<shielder*>(temp[i].get());
+        if(temp1!=nullptr) return temp[i];
+    }
     auto it=temp[0];
     return it;
 }
@@ -46,10 +62,10 @@ shared_ptr<Unit>attackenemystage3(vector<shared_ptr<Unit>> &units)
     vector<shared_ptr<Unit>>temp;
     copy_if(units.begin(),units.end(),back_inserter(temp),[](shared_ptr<Unit> u){return !u->IsHero()&&u->Alive();});
     if(temp.size()==1) return temp[0];
-    if(temp.size()==2&&temp[1]->Alive()) return temp[1];
+    if(temp.size()==2&&temp[1]->Alive()) return temp[0];
     return nullptr;
 }
-rocked rockpointer={nullptr,0};
+rocked rockpointer;
 
 
   void battle:: SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk)
@@ -81,5 +97,7 @@ rocked rockpointer={nullptr,0};
         rockpointer.rocktime=2;
     }
   }
+
+
 
 }  // namespace abyss

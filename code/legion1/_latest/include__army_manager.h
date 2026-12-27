@@ -14,6 +14,7 @@ using namespace std;
 namespace abyss {
 
 // 在这里声明你的管理类
+shared_ptr<Unit> attackherostage3(vector<shared_ptr<Unit>> &units);
 shared_ptr<Unit> attackenemystage1(vector<shared_ptr<Unit>> &units);
 shared_ptr<Unit> attackhero(vector<shared_ptr<Unit>> &units);
 shared_ptr<Unit> attackenemy(vector<shared_ptr<Unit>> &units);
@@ -21,8 +22,8 @@ shared_ptr<Unit> attackenemystage2(vector<shared_ptr<Unit>> &units);
 shared_ptr<Unit> attackenemystage3(vector<shared_ptr<Unit>> &units);
 struct rocked
 {
-    shared_ptr<Unit> rockid;
-    int rocktime;
+    weak_ptr<Unit> rockid;
+    int rocktime=0;
 };
 extern rocked rockpointer;
 class battle:public BattleContext

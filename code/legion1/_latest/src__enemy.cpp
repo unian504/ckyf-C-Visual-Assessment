@@ -64,6 +64,6 @@ int dragon::TakeDamage(int damage)
     
     shared_ptr<Unit> u=make_shared<dragonsoul>();
     ctx.SpawnEnemyUnit(u);
-    hp_=360;
+    Heal(max_hp_-hp_);
  }
 }  // namespace abyss
